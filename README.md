@@ -99,6 +99,17 @@ ANTHROPIC_BASE_URL=http://localhost:8082 ANTHROPIC_API_KEY=sk-keyhere ANTHROPIC_
 - SMALL_PREFIXES: map prefixes to SMALL_MODEL (default: haiku)
 - MAX_TOKENS: cap for OpenAI models (default: 65535)
 
+### Tuning Engines upstream
+
+Tuning Engines can be used as the OpenAI-compatible upstream:
+
+```
+OPENAI_API_KEY=sk-te-your-tuning-engines-key
+OPENAI_API_BASE=https://api.tuningengines.com/v1
+BIG_MODEL=llama-3.3-70b-fp8
+SMALL_MODEL=qwen-2.5-coder-32b
+```
+
 ## Model Resolution
 - If body.model exists: used as-is; provider prefix added if missing
 - Else: when body.size=="small" use openai/SMALL_MODEL, otherwise openai/BIG_MODEL
